@@ -201,9 +201,17 @@ export default function DbOpportunitiesPage({
             Read-only view of opportunities loaded from Supabase PostgreSQL.
           </p>
         </div>
-        <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800">
-          Data source: PostgreSQL (dev user)
-        </span>
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            href="/db-dashboard"
+            className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          >
+            Dashboard
+          </Link>
+          <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800">
+            Data source: PostgreSQL (dev user)
+          </span>
+        </div>
       </div>
 
       <Suspense
