@@ -106,15 +106,35 @@ function mapRowToOpportunity(row: OpportunityRow): Opportunity {
 }
 
 /**
- * Fetches all opportunities belonging to the given user, newest first.
+ * Optional SQL filter values for listing opportunities.
+ * Callers should validate raw URL params with `parseOpportunityFilters()`
+ * before passing them here.
+ */
+export interface OpportunityFilters {
+  type?: OpportunityType;
+  status?: OpportunityStatus;
+}
+
+/**
+ * Fetches all opportunities belonging to the given user, newest first,
+ * optionally filtered by type and/or status.
  *
- * Uses Postgres.js tagged-template syntax (`sql\`...\``) so `userId` is sent
- * as a parameterized query value instead of being concatenated into the SQL.
+ * Uses Postgres.js tagged-template syntax (`sql\`...\``) and nested `sql`
+ * fragments so every user-supplied value is sent as a parameterized query
+ * value instead of being concatenated into the SQL string.
  */
 export async function getOpportunitiesForUser(
-  userId: string
+  userId: string,
+  filters?: OpportunityFilters
 ): Promise<Opportunity[]> {
   const sql = getDb();
+
+  const typeFilter = filters?.type
+    ? sql`AND type = ${filters.type}`
+    : sql``;
+  const statusFilter = filters?.status
+    ? sql`AND status = ${filters.status}`
+    : sql``;
 
   const rows = await sql<OpportunityRow[]>`
     SELECT
@@ -136,8 +156,54 @@ export async function getOpportunitiesForUser(
       updated_at
     FROM public.opportunities
     WHERE user_id = ${userId}
+      ${typeFilter}
+      ${statusFilter}
     ORDER BY created_at DESC
   `;
 
   return rows.map(mapRowToOpportunity);
+}
+
+/**
+ * Fetches a single opportunity by ID, strictly scoped to the owning user.
+ *
+ * Filtering by both `id` and `user_id` prevents one user from reading
+ * another user's record even if they guess or obtain its UUID.
+ * Returns `null` when no matching row exists.
+ */
+export async function getOpportunityById(
+  userId: string,
+  id: string
+): Promise<Opportunity | null> {
+  const sql = getDb();
+
+  const rows = await sql<OpportunityRow[]>`
+    SELECT
+      id,
+      user_id,
+      type,
+      organization_name,
+      title,
+      description,
+      location,
+      work_arrangement,
+      source_url,
+      contact_name,
+      contact_email,
+      deadline,
+      status,
+      notes,
+      created_at,
+      updated_at
+    FROM public.opportunities
+    WHERE id = ${id}
+      AND user_id = ${userId}
+    LIMIT 1
+  `;
+
+  if (rows.length === 0) {
+    return null;
+  }
+
+  return mapRowToOpportunity(rows[0]);
 }
