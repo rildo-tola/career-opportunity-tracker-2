@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
+import { HeaderAuth } from "@/components/auth/HeaderAuth";
 import { DashboardContent } from "@/components/dashboard/DashboardContent";
 import { DEV_USER_ID } from "@/lib/dev-user";
 import { getOpportunitiesForUser } from "@/lib/opportunities";
@@ -71,6 +72,15 @@ async function DashboardData({
       opportunities={opportunities}
       stats={summaryMetrics}
       activeType={parsedFilters.type}
+      authSlot={
+        <Suspense
+          fallback={
+            <div className="h-9 w-24 animate-pulse rounded-lg border border-stone-200 bg-white" />
+          }
+        >
+          <HeaderAuth />
+        </Suspense>
+      }
     />
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Header } from "@/components/dashboard/Header";
 import { OpportunityFilters } from "@/components/dashboard/OpportunityFilters";
 import { OpportunityList } from "@/components/dashboard/OpportunityList";
@@ -19,6 +19,7 @@ interface DashboardContentProps {
   opportunities: DisplayOpportunity[];
   stats: StatMetric[];
   activeType?: OpportunityType;
+  authSlot?: ReactNode;
 }
 
 /**
@@ -31,6 +32,7 @@ export function DashboardContent({
   opportunities,
   stats,
   activeType,
+  authSlot,
 }: DashboardContentProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedStatus, setSelectedStatus] = useState<
@@ -78,7 +80,10 @@ export function DashboardContent({
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <Header onOpenMobileMenu={() => setIsMobileMenuOpen(true)} />
+        <Header
+          onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
+          authSlot={authSlot}
+        />
 
         <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-6 sm:px-6 lg:px-8">
           {/* Unfiltered database summary statistics cards */}
