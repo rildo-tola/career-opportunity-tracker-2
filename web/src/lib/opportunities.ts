@@ -1,4 +1,5 @@
 import { getDb } from "@/lib/db";
+import type { CreateOpportunityInput } from "@/lib/opportunity-schema";
 import type {
   OpportunityStatus,
   OpportunityType,
@@ -206,4 +207,56 @@ export async function getOpportunityById(
   }
 
   return mapRowToOpportunity(rows[0]);
+}
+
+/**
+ * Inserts a new opportunity row scoped to `userId` and returns its generated UUID.
+ *
+ * `id`, `created_at`, and `updated_at` are omitted so PostgreSQL applies the
+ * column defaults defined in `database/schema.sql`.
+ */
+export async function createOpportunity(
+  userId: string,
+  data: CreateOpportunityInput
+): Promise<string> {
+  const sql = getDb();
+
+  const rows = await sql<{ id: string }[]>`
+    INSERT INTO public.opportunities (
+      user_id,
+      type,
+      organization_name,
+      title,
+      description,
+      location,
+      work_arrangement,
+      source_url,
+      contact_name,
+      contact_email,
+      deadline,
+      status,
+      notes
+    ) VALUES (
+      ${userId},
+      ${data.type},
+      ${data.organization_name},
+      ${data.title},
+      ${data.description},
+      ${data.location},
+      ${data.work_arrangement},
+      ${data.source_url},
+      ${data.contact_name},
+      ${data.contact_email},
+      ${data.deadline},
+      ${data.status},
+      ${data.notes}
+    )
+    RETURNING id
+  `;
+
+  if (rows.length === 0) {
+    throw new Error("Insert into public.opportunities returned no row.");
+  }
+
+  return rows[0].id;
 }

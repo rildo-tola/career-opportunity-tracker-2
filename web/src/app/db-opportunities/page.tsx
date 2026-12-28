@@ -203,6 +203,12 @@ export default function DbOpportunitiesPage({
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <Link
+            href="/db-opportunities/new"
+            className="rounded-lg bg-slate-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-slate-800"
+          >
+            New opportunity
+          </Link>
+          <Link
             href="/db-dashboard"
             className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
           >
