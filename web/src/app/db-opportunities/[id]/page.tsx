@@ -4,6 +4,8 @@ import { Suspense } from "react";
 import { DEV_USER_ID } from "@/lib/dev-user";
 import { getOpportunityById } from "@/lib/opportunities";
 import { isUuid } from "@/lib/opportunity-params";
+import { deleteOpportunityAction } from "./actions";
+import { DeleteOpportunityButton } from "./DeleteOpportunityButton";
 
 interface OpportunityDetailPageProps {
   params: Promise<{ id: string }>;
@@ -58,6 +60,8 @@ async function OpportunityDetailContent({
     notFound();
   }
 
+  const boundDeleteAction = deleteOpportunityAction.bind(null, opportunity.id);
+
   return (
     <article className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
       <header className="border-b border-slate-200 bg-slate-50 px-6 py-5">
@@ -78,6 +82,15 @@ async function OpportunityDetailContent({
               {opportunity.status}
             </span>
           </div>
+        </div>
+        <div className="mt-4 flex flex-wrap items-center justify-end gap-2">
+          <Link
+            href={`/db-opportunities/${opportunity.id}/edit`}
+            className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          >
+            Edit
+          </Link>
+          <DeleteOpportunityButton action={boundDeleteAction} />
         </div>
       </header>
 

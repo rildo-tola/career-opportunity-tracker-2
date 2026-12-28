@@ -59,15 +59,46 @@ function FieldError({
   );
 }
 
-export function CreateOpportunityForm() {
-  const [state, formAction, isPending] = useActionState(
-    createOpportunityAction,
-    initialState
+export interface OpportunityFormInitialValues {
+  type: OpportunityType;
+  status: OpportunityStatus;
+  organization_name: string;
+  title: string;
+  location: string;
+  work_arrangement: string;
+  deadline: string;
+  source_url: string;
+  contact_name: string;
+  contact_email: string;
+  description: string;
+  notes: string;
+}
+
+interface CreateOpportunityFormProps {
+  action?: (
+    prevState: CreateOpportunityState,
+    formData: FormData
+  ) => Promise<CreateOpportunityState>;
+  initialValues?: OpportunityFormInitialValues;
+  submitLabel?: string;
+  pendingLabel?: string;
+  cancelHref?: string;
+}
+
+export function CreateOpportunityForm({
+  action = createOpportunityAction,
+  initialValues,
+  submitLabel = "Create opportunity",
+  pendingLabel = "Creating...",
+  cancelHref = "/db-opportunities",
+}: CreateOpportunityFormProps) {
+  const [state, formAction, isPending] = useActionState(action, initialState);
+  const [selectedType, setSelectedType] = useState<OpportunityType>(
+    initialValues?.type ?? "Internship"
   );
-  const [selectedType, setSelectedType] =
-    useState<OpportunityType>("Internship");
-  const [selectedStatus, setSelectedStatus] =
-    useState<OpportunityStatus>("Saved");
+  const [selectedStatus, setSelectedStatus] = useState<OpportunityStatus>(
+    initialValues?.status ?? "Saved"
+  );
 
   const availableStatuses = STATUSES_BY_TYPE[selectedType];
 
@@ -182,6 +213,7 @@ export function CreateOpportunityForm() {
             id="organization_name"
             name="organization_name"
             type="text"
+            defaultValue={initialValues?.organization_name ?? ""}
             aria-invalid={Boolean(organizationError)}
             aria-describedby={
               organizationError ? fieldErrorId("organization_name") : undefined
@@ -205,6 +237,7 @@ export function CreateOpportunityForm() {
             id="title"
             name="title"
             type="text"
+            defaultValue={initialValues?.title ?? ""}
             aria-invalid={Boolean(titleError)}
             aria-describedby={titleError ? fieldErrorId("title") : undefined}
             className={inputClassName(Boolean(titleError))}
@@ -225,6 +258,7 @@ export function CreateOpportunityForm() {
             id="location"
             name="location"
             type="text"
+            defaultValue={initialValues?.location ?? ""}
             aria-invalid={Boolean(locationError)}
             aria-describedby={
               locationError ? fieldErrorId("location") : undefined
@@ -244,7 +278,7 @@ export function CreateOpportunityForm() {
           <select
             id="work_arrangement"
             name="work_arrangement"
-            defaultValue=""
+            defaultValue={initialValues?.work_arrangement ?? ""}
             aria-invalid={Boolean(workArrangementError)}
             aria-describedby={
               workArrangementError
@@ -277,6 +311,7 @@ export function CreateOpportunityForm() {
             id="deadline"
             name="deadline"
             type="date"
+            defaultValue={initialValues?.deadline ?? ""}
             aria-invalid={Boolean(deadlineError)}
             aria-describedby={
               deadlineError ? fieldErrorId("deadline") : undefined
@@ -299,6 +334,7 @@ export function CreateOpportunityForm() {
           name="source_url"
           type="url"
           placeholder="https://example.com/jobs/123"
+          defaultValue={initialValues?.source_url ?? ""}
           aria-invalid={Boolean(sourceUrlError)}
           aria-describedby={
             sourceUrlError ? fieldErrorId("source_url") : undefined
@@ -320,6 +356,7 @@ export function CreateOpportunityForm() {
             id="contact_name"
             name="contact_name"
             type="text"
+            defaultValue={initialValues?.contact_name ?? ""}
             aria-invalid={Boolean(contactNameError)}
             aria-describedby={
               contactNameError ? fieldErrorId("contact_name") : undefined
@@ -344,6 +381,7 @@ export function CreateOpportunityForm() {
             name="contact_email"
             type="email"
             placeholder="name@company.com"
+            defaultValue={initialValues?.contact_email ?? ""}
             aria-invalid={Boolean(contactEmailError)}
             aria-describedby={
               contactEmailError ? fieldErrorId("contact_email") : undefined
@@ -368,6 +406,7 @@ export function CreateOpportunityForm() {
           id="description"
           name="description"
           rows={4}
+          defaultValue={initialValues?.description ?? ""}
           aria-invalid={Boolean(descriptionError)}
           aria-describedby={
             descriptionError ? fieldErrorId("description") : undefined
@@ -391,6 +430,7 @@ export function CreateOpportunityForm() {
           id="notes"
           name="notes"
           rows={3}
+          defaultValue={initialValues?.notes ?? ""}
           aria-invalid={Boolean(notesError)}
           aria-describedby={notesError ? fieldErrorId("notes") : undefined}
           className={inputClassName(Boolean(notesError))}
@@ -400,7 +440,7 @@ export function CreateOpportunityForm() {
 
       <div className="flex flex-wrap items-center justify-end gap-3 border-t border-slate-200 pt-5">
         <Link
-          href="/db-opportunities"
+          href={cancelHref}
           className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
         >
           Cancel
@@ -410,7 +450,7 @@ export function CreateOpportunityForm() {
           disabled={isPending}
           className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {isPending ? "Creating..." : "Create opportunity"}
+          {isPending ? pendingLabel : submitLabel}
         </button>
       </div>
     </form>

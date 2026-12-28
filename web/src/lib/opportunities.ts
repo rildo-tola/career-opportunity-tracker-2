@@ -260,3 +260,68 @@ export async function createOpportunity(
 
   return rows[0].id;
 }
+
+/**
+ * Updates an existing opportunity row scoped to `userId` and returns its UUID,
+ * or `null` when no matching row exists (missing or owned by another user).
+ *
+ * `updated_at` is maintained automatically by the PostgreSQL trigger
+ * `trg_opportunities_set_updated_at` in `database/schema.sql`.
+ */
+export async function updateOpportunity(
+  userId: string,
+  id: string,
+  data: CreateOpportunityInput
+): Promise<string | null> {
+  const sql = getDb();
+
+  const rows = await sql<{ id: string }[]>`
+    UPDATE public.opportunities
+    SET
+      type = ${data.type},
+      organization_name = ${data.organization_name},
+      title = ${data.title},
+      description = ${data.description},
+      location = ${data.location},
+      work_arrangement = ${data.work_arrangement},
+      source_url = ${data.source_url},
+      contact_name = ${data.contact_name},
+      contact_email = ${data.contact_email},
+      deadline = ${data.deadline},
+      status = ${data.status},
+      notes = ${data.notes}
+    WHERE id = ${id}
+      AND user_id = ${userId}
+    RETURNING id
+  `;
+
+  if (rows.length === 0) {
+    return null;
+  }
+
+  return rows[0].id;
+}
+
+/**
+ * Deletes an opportunity row scoped to `userId` and returns its UUID,
+ * or `null` when no matching row exists (missing or owned by another user).
+ */
+export async function deleteOpportunity(
+  userId: string,
+  id: string
+): Promise<string | null> {
+  const sql = getDb();
+
+  const rows = await sql<{ id: string }[]>`
+    DELETE FROM public.opportunities
+    WHERE id = ${id}
+      AND user_id = ${userId}
+    RETURNING id
+  `;
+
+  if (rows.length === 0) {
+    return null;
+  }
+
+  return rows[0].id;
+}
