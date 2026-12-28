@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { NavItem, NavItemId } from "@/types/opportunity";
 
 interface SidebarProps {
@@ -5,6 +6,19 @@ interface SidebarProps {
   activeItemId: NavItemId;
   isMobileOpen: boolean;
   onCloseMobile: () => void;
+}
+
+function getNavHref(id: NavItemId): string | null {
+  switch (id) {
+    case "overview":
+      return "/";
+    case "internships":
+      return "/?type=Internship";
+    case "freelance":
+      return "/?type=Freelance";
+    case "settings":
+      return null;
+  }
 }
 
 /**
@@ -66,37 +80,52 @@ export function Sidebar({
         <nav aria-label="Dashboard navigation" className="mt-6 space-y-1.5">
           {navItems.map((item) => {
             const isActive = item.id === activeItemId;
+            const href = getNavHref(item.id);
+            const itemClasses = `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+              isActive
+                ? "bg-white/15 text-white shadow-sm"
+                : "text-emerald-100/80 hover:bg-white/10 hover:text-white"
+            }`;
+
+            if (href === null) {
+              return (
+                <a
+                  key={item.id}
+                  href="#"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onCloseMobile();
+                  }}
+                  aria-current={isActive ? "page" : undefined}
+                  className={itemClasses}
+                >
+                  <NavIcon id={item.id} />
+                  <span>{item.label}</span>
+                </a>
+              );
+            }
 
             return (
-              <a
+              <Link
                 key={item.id}
-                href="#"
-                onClick={(event) => {
-                  // Prevent page jump on static placeholder navigation items
-                  event.preventDefault();
-                  onCloseMobile();
-                }}
+                href={href}
+                onClick={onCloseMobile}
                 aria-current={isActive ? "page" : undefined}
-                className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                  isActive
-                    ? "bg-white/15 text-white shadow-sm"
-                    : "text-emerald-100/80 hover:bg-white/10 hover:text-white"
-                }`}
+                className={itemClasses}
               >
                 <NavIcon id={item.id} />
                 <span>{item.label}</span>
-              </a>
+              </Link>
             );
           })}
         </nav>
       </div>
 
-      {/* Footer note clarifying prototype status */}
+      {/* Footer note showing active data source */}
       <div className="rounded-lg border border-white/15 bg-white/5 p-3 text-xs text-emerald-100/80">
-        <p className="font-medium text-white">Frontend Preview</p>
+        <p className="font-medium text-white">PostgreSQL Connected</p>
         <p className="mt-1 leading-relaxed">
-          Displaying sample records. Account &amp; database features will be
-          connected next.
+          Showing live records from your database (dev user).
         </p>
       </div>
     </div>

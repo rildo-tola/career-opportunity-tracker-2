@@ -90,10 +90,12 @@ export async function updateOpportunityAction(
     };
   }
 
+  revalidatePath("/");
+  revalidatePath(`/opportunities/${updatedId}`);
   revalidatePath("/db-opportunities");
   revalidatePath(`/db-opportunities/${updatedId}`);
   revalidatePath("/db-dashboard");
-  redirect(`/db-opportunities/${updatedId}`);
+  redirect(`/opportunities/${updatedId}`);
 }
 
 /**
@@ -128,8 +130,10 @@ export async function deleteOpportunityAction(
     };
   }
 
+  revalidatePath("/");
+  revalidatePath(`/opportunities/${deletedId}`);
   revalidatePath("/db-opportunities");
   revalidatePath(`/db-opportunities/${deletedId}`);
   revalidatePath("/db-dashboard");
-  redirect("/db-opportunities");
+  redirect("/");
 }

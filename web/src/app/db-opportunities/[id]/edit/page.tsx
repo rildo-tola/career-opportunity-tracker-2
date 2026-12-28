@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { DEV_USER_ID } from "@/lib/dev-user";
 import { getOpportunityById } from "@/lib/opportunities";
 import { isUuid } from "@/lib/opportunity-params";
@@ -56,6 +57,8 @@ async function EditOpportunityContent({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await connection();
+
   const { id } = await params;
 
   if (!isUuid(id)) {

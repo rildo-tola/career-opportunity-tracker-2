@@ -1,13 +1,14 @@
+import Link from "next/link";
+
 interface HeaderProps {
   onOpenMobileMenu: () => void;
-  onAddOpportunity: () => void;
 }
 
 /**
  * Top dashboard header containing the mobile menu trigger,
- * welcome heading, introductory text, and the Add Opportunity button.
+ * welcome heading, introductory text, and the Add Opportunity link.
  */
-export function Header({ onOpenMobileMenu, onAddOpportunity }: HeaderProps) {
+export function Header({ onOpenMobileMenu }: HeaderProps) {
   return (
     <header className="border-b border-stone-200 bg-[#FAF8F5]/90 backdrop-blur-sm">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-5 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
@@ -46,11 +47,10 @@ export function Header({ onOpenMobileMenu, onAddOpportunity }: HeaderProps) {
           </div>
         </div>
 
-        {/* Primary CTA button opening the Add Opportunity modal */}
+        {/* Primary CTA link to the create-opportunity route */}
         <div className="flex items-center">
-          <button
-            type="button"
-            onClick={onAddOpportunity}
+          <Link
+            href="/opportunities/new"
             className="inline-flex items-center gap-2 rounded-lg bg-[#1B4332] px-4 py-2.5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#143326] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4332]"
           >
             <svg
@@ -68,7 +68,7 @@ export function Header({ onOpenMobileMenu, onAddOpportunity }: HeaderProps) {
               />
             </svg>
             <span>Add Opportunity</span>
-          </button>
+          </Link>
         </div>
       </div>
     </header>

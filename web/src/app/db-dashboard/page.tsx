@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { StatCard } from "@/components/dashboard/StatCard";
 import { DEV_USER_ID } from "@/lib/dev-user";
 import { OPPORTUNITY_TYPES } from "@/lib/opportunity-params";
@@ -21,6 +22,8 @@ import {
  * `<Suspense>`, keeping the route shell instant.
  */
 async function DashboardData() {
+  await connection();
+
   const [stats, upcomingDeadlines] = await Promise.all([
     getOpportunityStats(DEV_USER_ID),
     getUpcomingDeadlines(DEV_USER_ID),

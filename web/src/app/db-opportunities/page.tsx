@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { DEV_USER_ID } from "@/lib/dev-user";
 import { getOpportunitiesForUser } from "@/lib/opportunities";
 import {
@@ -25,6 +26,8 @@ async function OpportunitiesContent({
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
+  await connection();
+
   const resolvedSearchParams = await searchParams;
   const filters = parseOpportunityFilters(resolvedSearchParams);
   const hasFilters = Boolean(filters.type || filters.status);

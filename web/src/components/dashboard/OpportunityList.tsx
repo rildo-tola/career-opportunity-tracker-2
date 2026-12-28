@@ -1,16 +1,17 @@
+import Link from "next/link";
+import { deleteOpportunityAction } from "@/app/db-opportunities/[id]/actions";
+import { DeleteOpportunityButton } from "@/app/db-opportunities/[id]/DeleteOpportunityButton";
+import type { DisplayOpportunity } from "@/lib/opportunity-display";
 import type {
-  Opportunity,
   OpportunityStatus,
   OpportunityType,
 } from "@/types/opportunity";
 
 interface OpportunityListProps {
-  opportunities: Opportunity[];
+  opportunities: DisplayOpportunity[];
   totalCount: number;
   hasActiveFilters: boolean;
   onClearFilters: () => void;
-  onEditOpportunity: (opportunity: Opportunity) => void;
-  onDeleteOpportunity: (opportunity: Opportunity) => void;
 }
 
 /**
@@ -65,8 +66,6 @@ export function OpportunityList({
   totalCount,
   hasActiveFilters,
   onClearFilters,
-  onEditOpportunity,
-  onDeleteOpportunity,
 }: OpportunityListProps) {
   return (
     <section
@@ -82,7 +81,7 @@ export function OpportunityList({
             Recent Opportunities
           </h2>
           <p className="text-xs text-stone-500">
-            Internship applications and freelance leads (session sample data)
+            Internship applications and freelance leads from PostgreSQL
           </p>
         </div>
         <span className="text-xs font-medium text-stone-500">
@@ -147,7 +146,12 @@ export function OpportunityList({
                 className="transition-colors hover:bg-[#FAF8F5]/70"
               >
                 <td className="px-5 py-4">
-                  <p className="font-medium text-stone-900">{item.title}</p>
+                  <Link
+                    href={`/opportunities/${item.id}`}
+                    className="font-medium text-stone-900 hover:text-[#1B4332] hover:underline"
+                  >
+                    {item.title}
+                  </Link>
                   <p className="mt-0.5 text-xs text-stone-500">
                     {item.organizationName} &middot; {item.updatedAtLabel}
                   </p>
@@ -162,9 +166,9 @@ export function OpportunityList({
                   </span>
                 </td>
                 <td className="px-5 py-4 text-stone-600">
-                  <span>{item.location}</span>
+                  <span>{item.location ?? "Not specified"}</span>
                   <span className="block text-xs text-stone-400">
-                    {item.workArrangement}
+                    {item.workArrangement ?? "Unspecified"}
                   </span>
                 </td>
                 <td className="px-5 py-4 font-mono text-xs text-stone-600">
@@ -180,23 +184,17 @@ export function OpportunityList({
                   </span>
                 </td>
                 <td className="px-5 py-4 text-right">
-                  <div className="inline-flex items-center justify-end gap-2">
-                    <button
-                      type="button"
-                      onClick={() => onEditOpportunity(item)}
+                  <div className="inline-flex items-start justify-end gap-2">
+                    <Link
+                      href={`/opportunities/${item.id}/edit`}
                       aria-label={`Edit ${item.title} at ${item.organizationName}`}
                       className="rounded-md border border-stone-200 bg-white px-2.5 py-1 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-50"
                     >
                       Edit
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onDeleteOpportunity(item)}
-                      aria-label={`Delete ${item.title} at ${item.organizationName}`}
-                      className="rounded-md border border-rose-200 bg-white px-2.5 py-1 text-xs font-medium text-rose-700 transition-colors hover:bg-rose-50"
-                    >
-                      Delete
-                    </button>
+                    </Link>
+                    <DeleteOpportunityButton
+                      action={deleteOpportunityAction.bind(null, item.id)}
+                    />
                   </div>
                 </td>
               </tr>
@@ -211,11 +209,14 @@ export function OpportunityList({
           <li key={item.id} className="space-y-2.5 px-4 py-4">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="text-sm font-medium text-stone-900">
+                <Link
+                  href={`/opportunities/${item.id}`}
+                  className="text-sm font-medium text-stone-900 hover:text-[#1B4332] hover:underline"
+                >
                   {item.title}
-                </p>
+                </Link>
                 <p className="text-xs text-stone-500">
-                  {item.organizationName}
+                  {item.organizationName} &middot; {item.updatedAtLabel}
                 </p>
               </div>
               <span
@@ -236,29 +237,24 @@ export function OpportunityList({
                 {item.type}
               </span>
               <span>
-                {item.location} ({item.workArrangement})
+                {item.location ?? "Not specified"} (
+                {item.workArrangement ?? "Unspecified"})
               </span>
               <span>&middot;</span>
               <span className="font-mono">{formatDeadline(item.deadline)}</span>
             </div>
 
-            <div className="flex items-center gap-2 pt-1">
-              <button
-                type="button"
-                onClick={() => onEditOpportunity(item)}
+            <div className="flex items-start gap-2 pt-1">
+              <Link
+                href={`/opportunities/${item.id}/edit`}
                 aria-label={`Edit ${item.title} at ${item.organizationName}`}
                 className="rounded-md border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-50"
               >
                 Edit
-              </button>
-              <button
-                type="button"
-                onClick={() => onDeleteOpportunity(item)}
-                aria-label={`Delete ${item.title} at ${item.organizationName}`}
-                className="rounded-md border border-rose-200 bg-white px-3 py-1.5 text-xs font-medium text-rose-700 transition-colors hover:bg-rose-50"
-              >
-                Delete
-              </button>
+              </Link>
+              <DeleteOpportunityButton
+                action={deleteOpportunityAction.bind(null, item.id)}
+              />
             </div>
           </li>
         ))}

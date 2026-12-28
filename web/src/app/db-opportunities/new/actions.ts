@@ -74,7 +74,8 @@ export async function createOpportunityAction(
     };
   }
 
+  revalidatePath("/");
   revalidatePath("/db-opportunities");
   revalidatePath("/db-dashboard");
-  redirect(`/db-opportunities/${createdId}`);
+  redirect(`/opportunities/${createdId}`);
 }
