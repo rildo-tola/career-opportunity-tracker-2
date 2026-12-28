@@ -15,7 +15,7 @@ import {
 import {
   createOpportunityAction,
   type CreateOpportunityState,
-} from "./actions";
+} from "@/app/opportunities/actions";
 
 const initialState: CreateOpportunityState = {
   fieldErrors: {},
@@ -90,7 +90,7 @@ export function CreateOpportunityForm({
   initialValues,
   submitLabel = "Create opportunity",
   pendingLabel = "Creating...",
-  cancelHref = "/db-opportunities",
+  cancelHref = "/",
 }: CreateOpportunityFormProps) {
   const [state, formAction, isPending] = useActionState(action, initialState);
   const [selectedType, setSelectedType] = useState<OpportunityType>(

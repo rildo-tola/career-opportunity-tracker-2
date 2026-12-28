@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { HeaderAuth } from "@/components/auth/HeaderAuth";
 import { DashboardContent } from "@/components/dashboard/DashboardContent";
-import { DEV_USER_ID } from "@/lib/dev-user";
+import { requireUser } from "@/lib/current-user";
 import { getOpportunitiesForUser } from "@/lib/opportunities";
 import {
   formatUpdatedAtLabel,
@@ -28,11 +28,13 @@ async function DashboardData({
   const resolvedSearchParams = await searchParams;
   const parsedFilters = parseOpportunityFilters(resolvedSearchParams);
 
+  const user = await requireUser();
+
   // Only pass `type` to the database query; search and status filtering happen
   // client-side on the fetched rows. Dashboard stats always stay unfiltered.
   const [rawOpportunities, stats] = await Promise.all([
-    getOpportunitiesForUser(DEV_USER_ID, { type: parsedFilters.type }),
-    getOpportunityStats(DEV_USER_ID),
+    getOpportunitiesForUser(user.id, { type: parsedFilters.type }),
+    getOpportunityStats(user.id),
   ]);
 
   const opportunities: DisplayOpportunity[] = rawOpportunities.map((item) => ({

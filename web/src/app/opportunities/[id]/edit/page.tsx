@@ -2,9 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { updateOpportunityAction } from "@/app/db-opportunities/[id]/actions";
-import { CreateOpportunityForm } from "@/app/db-opportunities/new/CreateOpportunityForm";
-import { DEV_USER_ID } from "@/lib/dev-user";
+import { updateOpportunityAction } from "@/app/opportunities/actions";
+import { CreateOpportunityForm } from "@/components/opportunities/CreateOpportunityForm";
+import { requireUser } from "@/lib/current-user";
 import { getOpportunityById } from "@/lib/opportunities";
 import { toOpportunityFormInitialValues } from "@/lib/opportunity-display";
 import { isUuid } from "@/lib/opportunity-params";
@@ -19,6 +19,7 @@ async function EditOpportunityContent({
   params: Promise<{ id: string }>;
 }) {
   await connection();
+  const user = await requireUser();
 
   const { id } = await params;
 
@@ -26,7 +27,7 @@ async function EditOpportunityContent({
     notFound();
   }
 
-  const opportunity = await getOpportunityById(DEV_USER_ID, id);
+  const opportunity = await getOpportunityById(user.id, id);
   if (!opportunity) {
     notFound();
   }
@@ -52,7 +53,7 @@ async function EditOpportunityContent({
           </p>
         </div>
         <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800">
-          Data source: PostgreSQL (dev user)
+          Data source: PostgreSQL
         </span>
       </div>
 

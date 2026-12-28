@@ -40,7 +40,7 @@ const UUID_REGEX =
 /**
  * Returns `true` only when `value` is a valid UUID string format.
  * Checking this before querying PostgreSQL prevents invalid-syntax errors
- * on UUID columns when a user visits a malformed URL like `/db-opportunities/abc`.
+ * on UUID columns when a user visits a malformed URL like `/opportunities/abc`.
  */
 export function isUuid(value: string): boolean {
   return UUID_REGEX.test(value);

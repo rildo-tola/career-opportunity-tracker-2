@@ -2,9 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { deleteOpportunityAction } from "@/app/db-opportunities/[id]/actions";
-import { DeleteOpportunityButton } from "@/app/db-opportunities/[id]/DeleteOpportunityButton";
-import { DEV_USER_ID } from "@/lib/dev-user";
+import { deleteOpportunityAction } from "@/app/opportunities/actions";
+import { DeleteOpportunityButton } from "@/components/opportunities/DeleteOpportunityButton";
+import { requireUser } from "@/lib/current-user";
 import { getOpportunityById } from "@/lib/opportunities";
 import { formatUpdatedAtLabel } from "@/lib/opportunity-display";
 import { isUuid } from "@/lib/opportunity-params";
@@ -38,6 +38,7 @@ async function OpportunityDetailContent({
   params: Promise<{ id: string }>;
 }) {
   await connection();
+  const user = await requireUser();
 
   const { id } = await params;
 
@@ -45,7 +46,7 @@ async function OpportunityDetailContent({
     notFound();
   }
 
-  const opportunity = await getOpportunityById(DEV_USER_ID, id);
+  const opportunity = await getOpportunityById(user.id, id);
   if (!opportunity) {
     notFound();
   }
@@ -160,7 +161,7 @@ export default function OpportunityDetailPage({
             &larr; Back to dashboard
           </Link>
           <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800">
-            Data source: PostgreSQL (dev user)
+            Data source: PostgreSQL
           </span>
         </div>
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, startTransition } from "react";
-import type { DeleteOpportunityState } from "./actions";
+import type { DeleteOpportunityState } from "@/app/opportunities/actions";
 
 const initialState: DeleteOpportunityState = {
   error: null,

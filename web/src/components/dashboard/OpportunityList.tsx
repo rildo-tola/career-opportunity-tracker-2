@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { deleteOpportunityAction } from "@/app/db-opportunities/[id]/actions";
-import { DeleteOpportunityButton } from "@/app/db-opportunities/[id]/DeleteOpportunityButton";
+import { deleteOpportunityAction } from "@/app/opportunities/actions";
+import { DeleteOpportunityButton } from "@/components/opportunities/DeleteOpportunityButton";
 import type { DisplayOpportunity } from "@/lib/opportunity-display";
 import type {
   OpportunityStatus,

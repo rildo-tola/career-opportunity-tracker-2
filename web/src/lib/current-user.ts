@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import { getDb } from "@/lib/db";
 import { createClient } from "@/lib/supabase/server";
 
@@ -66,6 +67,21 @@ export async function getCurrentUser(): Promise<AppUser | null> {
   `;
 
   return rows[0] ? mapUserRow(rows[0]) : null;
+}
+
+/**
+ * Returns the authenticated app user from `public.users` (looked up strictly
+ * by `auth_provider_id` from verified JWT claims), or redirects to `/login`.
+ *
+ * Call this inside `<Suspense>` in Server Components and outside any
+ * `try/catch` in Server Actions so `redirect()` is never swallowed.
+ */
+export async function requireUser(): Promise<AppUser> {
+  const user = await getCurrentUser();
+  if (!user) {
+    redirect("/login");
+  }
+  return user;
 }
 
 /**

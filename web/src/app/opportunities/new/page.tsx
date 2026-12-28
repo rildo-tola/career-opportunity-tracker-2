@@ -1,5 +1,12 @@
 import Link from "next/link";
-import { CreateOpportunityForm } from "@/app/db-opportunities/new/CreateOpportunityForm";
+import { Suspense } from "react";
+import { CreateOpportunityForm } from "@/components/opportunities/CreateOpportunityForm";
+import { requireUser } from "@/lib/current-user";
+
+async function NewOpportunityContent() {
+  await requireUser();
+  return <CreateOpportunityForm cancelHref="/" />;
+}
 
 export default function NewOpportunityPage() {
   return (
@@ -21,11 +28,19 @@ export default function NewOpportunityPage() {
             </p>
           </div>
           <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800">
-            Data source: PostgreSQL (dev user)
+            Data source: PostgreSQL
           </span>
         </div>
 
-        <CreateOpportunityForm cancelHref="/" />
+        <Suspense
+          fallback={
+            <div className="rounded-xl border border-stone-200 bg-white p-6 text-sm text-stone-600">
+              Loading form...
+            </div>
+          }
+        >
+          <NewOpportunityContent />
+        </Suspense>
       </main>
     </div>
   );

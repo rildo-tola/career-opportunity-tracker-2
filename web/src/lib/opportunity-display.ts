@@ -1,5 +1,5 @@
 import type { Opportunity } from "@/lib/opportunities";
-import type { OpportunityFormInitialValues } from "@/app/db-opportunities/new/CreateOpportunityForm";
+import type { OpportunityFormInitialValues } from "@/components/opportunities/CreateOpportunityForm";
 
 /**
  * DB opportunity extended with a server-formatted `updatedAtLabel` so client
