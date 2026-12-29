@@ -1,3 +1,4 @@
+import "server-only";
 import { getDb } from "@/lib/db";
 import { OPPORTUNITY_TYPES } from "@/lib/opportunity-params";
 import {

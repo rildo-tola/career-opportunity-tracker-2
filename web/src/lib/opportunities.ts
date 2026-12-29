@@ -1,3 +1,4 @@
+import "server-only";
 import { getDb } from "@/lib/db";
 import type { CreateOpportunityInput } from "@/lib/opportunity-schema";
 import type {

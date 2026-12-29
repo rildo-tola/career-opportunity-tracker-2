@@ -1,3 +1,4 @@
+import { z } from "zod";
 import {
   ALL_OPPORTUNITY_STATUSES,
   type OpportunityStatus,
@@ -31,11 +32,9 @@ export interface ParsedOpportunityFilters {
 }
 
 /**
- * Matches a standard 8-4-4-4-12 hexadecimal UUID (case-insensitive).
- * Example: "00000000-0000-0000-0000-000000000001"
+ * Zod schema matching a valid UUID string.
  */
-const UUID_REGEX =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const uuidSchema = z.uuid();
 
 /**
  * Returns `true` only when `value` is a valid UUID string format.
@@ -43,7 +42,7 @@ const UUID_REGEX =
  * on UUID columns when a user visits a malformed URL like `/opportunities/abc`.
  */
 export function isUuid(value: string): boolean {
-  return UUID_REGEX.test(value);
+  return uuidSchema.safeParse(value).success;
 }
 
 /**
