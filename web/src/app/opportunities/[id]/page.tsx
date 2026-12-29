@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -8,6 +9,10 @@ import { requireUser } from "@/lib/current-user";
 import { getOpportunityById } from "@/lib/opportunities";
 import { formatUpdatedAtLabel } from "@/lib/opportunity-display";
 import { isUuid } from "@/lib/opportunity-params";
+
+export const metadata: Metadata = {
+  title: "Opportunity Details",
+};
 
 interface OpportunityDetailPageProps {
   params: Promise<{ id: string }>;
@@ -25,8 +30,8 @@ function DetailRow({
   children: React.ReactNode;
 }) {
   return (
-    <div className="grid grid-cols-1 gap-1 px-6 py-4 sm:grid-cols-3 sm:gap-4">
-      <dt className="text-sm font-medium text-stone-500">{label}</dt>
+    <div className="grid grid-cols-1 gap-1 px-4 py-4 sm:grid-cols-3 sm:gap-4 sm:px-6">
+      <dt className="text-sm font-medium text-stone-600">{label}</dt>
       <dd className="text-sm text-stone-900 sm:col-span-2">{children}</dd>
     </div>
   );
@@ -76,15 +81,18 @@ async function OpportunityDetailContent({
           </div>
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs text-stone-500">{updatedLabel}</p>
-          <div className="flex items-start gap-2">
+          <p className="text-xs text-stone-600">{updatedLabel}</p>
+          <div className="flex flex-wrap items-start gap-2">
             <Link
               href={`/opportunities/${opportunity.id}/edit`}
-              className="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-sm font-medium text-stone-700 hover:bg-stone-50"
+              className="inline-flex min-h-11 items-center rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-700 hover:bg-stone-50"
             >
               Edit
             </Link>
-            <DeleteOpportunityButton action={boundDeleteAction} />
+            <DeleteOpportunityButton
+              action={boundDeleteAction}
+              itemLabel={`${opportunity.title} at ${opportunity.organizationName}`}
+            />
           </div>
         </div>
       </header>
@@ -152,7 +160,7 @@ export default function OpportunityDetailPage({
 }: OpportunityDetailPageProps) {
   return (
     <div className="min-h-screen bg-[#F7F5F0] text-stone-900">
-      <main className="mx-auto max-w-3xl px-6 py-10">
+      <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/"

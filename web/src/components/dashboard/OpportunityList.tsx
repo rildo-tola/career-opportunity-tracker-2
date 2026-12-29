@@ -105,7 +105,7 @@ export function OpportunityList({
             <button
               type="button"
               onClick={onClearFilters}
-              className="mt-4 inline-flex items-center rounded-lg border border-stone-200 bg-[#FAF8F5] px-3.5 py-2 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-100"
+              className="mt-4 inline-flex min-h-11 items-center rounded-lg border border-stone-200 bg-[#FAF8F5] px-4 py-2 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-100"
             >
               Clear search and filters
             </button>
@@ -118,7 +118,7 @@ export function OpportunityList({
       <div className="hidden overflow-x-auto md:block">
         <table className="w-full border-collapse text-left text-sm">
           <thead>
-            <tr className="border-b border-stone-200 bg-[#FAF8F5] text-xs font-medium uppercase tracking-wider text-stone-500">
+            <tr className="border-b border-stone-200 bg-[#FAF8F5] text-xs font-medium uppercase tracking-wider text-stone-600">
               <th scope="col" className="px-5 py-3">
                 Opportunity
               </th>
@@ -167,7 +167,7 @@ export function OpportunityList({
                 </td>
                 <td className="px-5 py-4 text-stone-600">
                   <span>{item.location ?? "Not specified"}</span>
-                  <span className="block text-xs text-stone-400">
+                  <span className="block text-xs text-stone-600">
                     {item.workArrangement ?? "Unspecified"}
                   </span>
                 </td>
@@ -188,12 +188,13 @@ export function OpportunityList({
                     <Link
                       href={`/opportunities/${item.id}/edit`}
                       aria-label={`Edit ${item.title} at ${item.organizationName}`}
-                      className="rounded-md border border-stone-200 bg-white px-2.5 py-1 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-50"
+                      className="inline-flex min-h-11 items-center rounded-md border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-50"
                     >
                       Edit
                     </Link>
                     <DeleteOpportunityButton
                       action={deleteOpportunityAction.bind(null, item.id)}
+                      itemLabel={`${item.title} at ${item.organizationName}`}
                     />
                   </div>
                 </td>
@@ -244,16 +245,17 @@ export function OpportunityList({
               <span className="font-mono">{formatDeadline(item.deadline)}</span>
             </div>
 
-            <div className="flex items-start gap-2 pt-1">
+            <div className="flex flex-wrap items-start gap-2 pt-1">
               <Link
                 href={`/opportunities/${item.id}/edit`}
                 aria-label={`Edit ${item.title} at ${item.organizationName}`}
-                className="rounded-md border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-50"
+                className="inline-flex min-h-11 items-center rounded-md border border-stone-200 bg-white px-3.5 py-2 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-50"
               >
                 Edit
               </Link>
               <DeleteOpportunityButton
                 action={deleteOpportunityAction.bind(null, item.id)}
+                itemLabel={`${item.title} at ${item.organizationName}`}
               />
             </div>
           </li>

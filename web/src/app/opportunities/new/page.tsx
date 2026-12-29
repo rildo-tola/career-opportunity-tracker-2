@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { CreateOpportunityForm } from "@/components/opportunities/CreateOpportunityForm";
 import { requireUser } from "@/lib/current-user";
+
+export const metadata: Metadata = {
+  title: "Add Opportunity",
+};
 
 async function NewOpportunityContent() {
   await requireUser();
@@ -11,7 +16,7 @@ async function NewOpportunityContent() {
 export default function NewOpportunityPage() {
   return (
     <div className="min-h-screen bg-[#F7F5F0] text-stone-900">
-      <main className="mx-auto max-w-3xl px-6 py-10">
+      <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <div>
             <Link

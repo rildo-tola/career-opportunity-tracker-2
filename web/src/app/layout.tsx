@@ -13,7 +13,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Career Opportunity Tracker 2.0",
+  title: {
+    default: "Career Opportunity Tracker 2.0",
+    template: "%s | Career Opportunity Tracker 2.0",
+  },
   description:
     "Organise internship applications and freelance opportunities in one central workspace.",
 };

@@ -36,7 +36,7 @@ export function AuthForm({ mode, action }: AuthFormProps) {
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#F7F5F0] px-4 py-12 text-stone-900">
-      <div className="w-full max-w-md rounded-2xl border border-stone-200 bg-white p-8 shadow-xs">
+      <div className="w-full max-w-md rounded-2xl border border-stone-200 bg-white p-6 shadow-xs sm:p-8">
         <div className="mb-6">
           <h1 className="text-2xl font-semibold tracking-tight text-stone-900">
             {heading}
@@ -77,10 +77,14 @@ export function AuthForm({ mode, action }: AuthFormProps) {
               autoComplete="email"
               required
               disabled={isPending}
-              className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 shadow-xs focus:border-[#1B4332] focus:outline-none focus:ring-2 focus:ring-[#1B4332]/20 disabled:opacity-60"
+              aria-invalid={Boolean(state.fieldErrors.email?.[0])}
+              aria-describedby={
+                state.fieldErrors.email?.[0] ? "email-error" : undefined
+              }
+              className="min-h-11 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 shadow-xs focus:border-[#1B4332] focus:outline-none focus:ring-2 focus:ring-[#1B4332]/20 disabled:opacity-60"
             />
             {state.fieldErrors.email?.[0] && (
-              <p className="text-xs text-red-700">
+              <p id="email-error" role="alert" className="text-xs text-red-700">
                 {state.fieldErrors.email[0]}
               </p>
             )}
@@ -101,10 +105,14 @@ export function AuthForm({ mode, action }: AuthFormProps) {
               minLength={8}
               required
               disabled={isPending}
-              className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 shadow-xs focus:border-[#1B4332] focus:outline-none focus:ring-2 focus:ring-[#1B4332]/20 disabled:opacity-60"
+              aria-invalid={Boolean(state.fieldErrors.password?.[0])}
+              aria-describedby={
+                state.fieldErrors.password?.[0] ? "password-error" : undefined
+              }
+              className="min-h-11 w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 shadow-xs focus:border-[#1B4332] focus:outline-none focus:ring-2 focus:ring-[#1B4332]/20 disabled:opacity-60"
             />
             {state.fieldErrors.password?.[0] && (
-              <p className="text-xs text-red-700">
+              <p id="password-error" role="alert" className="text-xs text-red-700">
                 {state.fieldErrors.password[0]}
               </p>
             )}
@@ -113,7 +121,7 @@ export function AuthForm({ mode, action }: AuthFormProps) {
           <button
             type="submit"
             disabled={isPending}
-            className="w-full rounded-lg bg-[#1B4332] px-4 py-2.5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#143326] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4332] disabled:cursor-not-allowed disabled:opacity-60"
+            className="min-h-11 w-full rounded-lg bg-[#1B4332] px-4 py-2.5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#143326] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4332] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isPending ? pendingLabel : submitLabel}
           </button>

@@ -35,7 +35,7 @@ function getFirstError(
 
 function inputClassName(hasError: boolean): string {
   return [
-    "mt-1 block w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 shadow-sm focus:outline-none focus:ring-2",
+    "mt-1 block min-h-11 w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 shadow-sm focus:outline-none focus:ring-2",
     hasError
       ? "border-red-500 focus:border-red-500 focus:ring-red-200"
       : "border-slate-300 focus:border-blue-500 focus:ring-blue-200",
@@ -53,7 +53,7 @@ function FieldError({
     return null;
   }
   return (
-    <p id={id} className="mt-1 text-xs font-medium text-red-600">
+    <p id={id} role="alert" className="mt-1 text-xs font-medium text-red-600">
       {message}
     </p>
   );
@@ -441,14 +441,14 @@ export function CreateOpportunityForm({
       <div className="flex flex-wrap items-center justify-end gap-3 border-t border-slate-200 pt-5">
         <Link
           href={cancelHref}
-          className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          className="inline-flex min-h-11 items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
         >
           Cancel
         </Link>
         <button
           type="submit"
           disabled={isPending}
-          className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex min-h-11 items-center rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isPending ? pendingLabel : submitLabel}
         </button>

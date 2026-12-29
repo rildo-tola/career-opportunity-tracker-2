@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import Link from "next/link";
 import type { NavItem, NavItemId } from "@/types/opportunity";
 
@@ -32,6 +33,21 @@ export function Sidebar({
   isMobileOpen,
   onCloseMobile,
 }: SidebarProps) {
+  useEffect(() => {
+    if (!isMobileOpen) {
+      return;
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        onCloseMobile();
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isMobileOpen, onCloseMobile]);
+
   const navContent = (
     <div className="flex h-full flex-col justify-between bg-[#1B4332] px-4 py-6 text-stone-100">
       <div>
@@ -56,7 +72,7 @@ export function Sidebar({
           <button
             type="button"
             onClick={onCloseMobile}
-            className="rounded-lg p-1.5 text-emerald-100 hover:bg-white/10 lg:hidden"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg p-2 text-emerald-100 hover:bg-white/10 lg:hidden"
             aria-label="Close navigation menu"
           >
             <svg
@@ -81,7 +97,7 @@ export function Sidebar({
           {navItems.map((item) => {
             const isActive = item.id === activeItemId;
             const href = getNavHref(item.id);
-            const itemClasses = `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+            const itemClasses = `flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
               isActive
                 ? "bg-white/15 text-white shadow-sm"
                 : "text-emerald-100/80 hover:bg-white/10 hover:text-white"

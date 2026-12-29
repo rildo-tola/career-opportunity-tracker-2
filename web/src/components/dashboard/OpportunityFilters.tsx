@@ -58,7 +58,7 @@ export function OpportunityFilters({
               value={searchQuery}
               onChange={(event) => onSearchChange(event.target.value)}
               placeholder="Search by company or role..."
-              className="w-full rounded-lg border border-stone-200 bg-[#FAF8F5] py-2 pr-3 pl-9 text-sm text-stone-900 placeholder:text-stone-400 focus:border-[#1B4332] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1B4332]/20"
+              className="min-h-11 w-full rounded-lg border border-stone-200 bg-[#FAF8F5] py-2 pr-3 pl-9 text-sm text-stone-900 placeholder:text-stone-500 focus:border-[#1B4332] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1B4332]/20"
             />
           </div>
         </div>
@@ -77,7 +77,7 @@ export function OpportunityFilters({
             onChange={(event) =>
               onStatusChange(event.target.value as "All" | OpportunityStatus)
             }
-            className="mt-1 w-full rounded-lg border border-stone-200 bg-[#FAF8F5] px-3 py-2 text-sm text-stone-900 focus:border-[#1B4332] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1B4332]/20"
+            className="mt-1 min-h-11 w-full rounded-lg border border-stone-200 bg-[#FAF8F5] px-3 py-2 text-sm text-stone-900 focus:border-[#1B4332] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1B4332]/20"
           >
             <option value="All">All statuses</option>
             {ALL_OPPORTUNITY_STATUSES.map((status) => (
@@ -93,7 +93,7 @@ export function OpportunityFilters({
         <button
           type="button"
           onClick={onClearFilters}
-          className="inline-flex items-center justify-center rounded-lg border border-stone-200 bg-stone-50 px-3 py-2 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-100"
+          className="inline-flex min-h-11 items-center justify-center rounded-lg border border-stone-200 bg-stone-50 px-3.5 py-2 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-100"
         >
           Clear filters
         </button>

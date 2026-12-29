@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -8,6 +9,10 @@ import { requireUser } from "@/lib/current-user";
 import { getOpportunityById } from "@/lib/opportunities";
 import { toOpportunityFormInitialValues } from "@/lib/opportunity-display";
 import { isUuid } from "@/lib/opportunity-params";
+
+export const metadata: Metadata = {
+  title: "Edit Opportunity",
+};
 
 interface EditOpportunityPageProps {
   params: Promise<{ id: string }>;
@@ -73,7 +78,7 @@ export default function EditOpportunityPage({
 }: EditOpportunityPageProps) {
   return (
     <div className="min-h-screen bg-[#F7F5F0] text-stone-900">
-      <main className="mx-auto max-w-3xl px-6 py-10">
+      <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
         <Suspense
           fallback={
             <div className="rounded-xl border border-stone-200 bg-white p-6 text-sm text-stone-600">

@@ -19,7 +19,7 @@ export function Header({ onOpenMobileMenu, authSlot }: HeaderProps) {
           <button
             type="button"
             onClick={onOpenMobileMenu}
-            className="mt-0.5 inline-flex items-center justify-center rounded-lg border border-stone-200 bg-white p-2 text-stone-700 shadow-xs transition-colors hover:bg-stone-100 lg:hidden"
+            className="mt-0.5 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border border-stone-200 bg-white p-2 text-stone-700 shadow-xs transition-colors hover:bg-stone-100 lg:hidden"
             aria-label="Open navigation menu"
           >
             <svg
@@ -54,7 +54,7 @@ export function Header({ onOpenMobileMenu, authSlot }: HeaderProps) {
           {authSlot}
           <Link
             href="/opportunities/new"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#1B4332] px-4 py-2.5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#143326] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4332]"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#1B4332] px-4 py-2.5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#143326] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4332]"
           >
             <svg
               className="h-4 w-4"

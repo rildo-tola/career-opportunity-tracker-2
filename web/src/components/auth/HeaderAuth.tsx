@@ -14,16 +14,16 @@ export async function HeaderAuth() {
 
   if (!claims) {
     return (
-      <div className="flex items-center gap-2 text-sm">
+      <div className="flex flex-wrap items-center gap-2 text-sm">
         <Link
           href="/login"
-          className="rounded-lg border border-stone-200 bg-white px-3 py-2 font-medium text-stone-700 shadow-xs transition-colors hover:bg-stone-100"
+          className="inline-flex min-h-11 items-center rounded-lg border border-stone-200 bg-white px-3.5 py-2 font-medium text-stone-700 shadow-xs transition-colors hover:bg-stone-100"
         >
           Log in
         </Link>
         <Link
           href="/signup"
-          className="rounded-lg border border-stone-200 bg-white px-3 py-2 font-medium text-stone-700 shadow-xs transition-colors hover:bg-stone-100"
+          className="inline-flex min-h-11 items-center rounded-lg border border-stone-200 bg-white px-3.5 py-2 font-medium text-stone-700 shadow-xs transition-colors hover:bg-stone-100"
         >
           Sign up
         </Link>
@@ -32,14 +32,14 @@ export async function HeaderAuth() {
   }
 
   return (
-    <div className="flex items-center gap-3 text-sm">
+    <div className="flex flex-wrap items-center gap-3 text-sm">
       <span className="max-w-[200px] truncate text-stone-700">
         {claims.email ?? "Signed in"}
       </span>
       <form action={logoutAction}>
         <button
           type="submit"
-          className="rounded-lg border border-stone-200 bg-white px-3 py-2 font-medium text-stone-700 shadow-xs transition-colors hover:bg-stone-100"
+          className="inline-flex min-h-11 items-center rounded-lg border border-stone-200 bg-white px-3.5 py-2 font-medium text-stone-700 shadow-xs transition-colors hover:bg-stone-100"
         >
           Log out
         </button>
